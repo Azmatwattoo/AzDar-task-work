@@ -59,7 +59,7 @@
     <h3>MEMBER MENU</h3>
     <a href="#overview" class="active">◈ Overview</a>
     <a href="#membership">◇ Membership</a>
-    <a href="#tasks">▣ Available Tasks</a>
+    <a href="#dailyQuiz">▣ Daily Quiz</a>
     <a href="#submissions">▤ My Submissions</a>
     <a href="#wallet">◉ Wallet</a>
     <a href="#deposit">＋ Deposit</a>
@@ -104,13 +104,21 @@
       </div>
     </section>
 
-    <section class="content-card" id="tasks">
-      <h2>Available Tasks</h2>
-      <p>Verified tasks assigned to your account will appear here.</p>
-      <div class="notice" style="margin-top:15px">
-        No tasks are currently loaded. Complete tasks only through the official platform and follow their instructions.
-      </div>
-    </section>
+   <section class="content-card" id="dailyQuiz">
+  <h2>Daily Quiz</h2>
+  <p>Answer today's question. One attempt is allowed per quiz.</p>
+  <div id="quizStatus" class="notice" style="margin-top:15px">
+    Loading today's quiz...
+  </div>
+  <form id="memberQuizForm" style="display:none;margin-top:18px">
+    <h3 id="memberQuizTitle"></h3>
+    <p id="memberQuizQuestion"></p>
+    <div id="memberQuizOptions"></div>
+    <button type="submit" class="primary-btn" id="submitQuizBtn">
+      Submit Answer
+    </button>
+  </form>
+</section>
 
     <section class="content-card" id="submissions">
       <h2>My Submissions</h2>
