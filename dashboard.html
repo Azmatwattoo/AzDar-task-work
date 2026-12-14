@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Dashboard | AzDar Digital Network</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .dashboard { display:grid; grid-template-columns:240px 1fr; min-height:calc(100vh - 78px); }
+    .sidebar { background:#0d1630; border-right:1px solid var(--border); padding:28px 18px; }
+    .sidebar h3 { font-size:12px; color:var(--muted); letter-spacing:1.5px; margin:10px 12px 20px; }
+    .sidebar a { display:block; padding:12px 14px; border-radius:8px; color:var(--muted); font-size:14px; margin:5px 0; }
+    .sidebar a:hover,.sidebar a.active { color:var(--cyan); background:rgba(0,229,255,.09); }
+    .dash-main { padding:35px; min-width:0; }
+    .dash-top { display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap; margin-bottom:30px; }
+    .dash-top h1 { font-size:27px; }
+    .dash-top p { color:var(--muted); font-size:13px; }
+    .profile-pill { padding:10px 16px; border:1px solid var(--border); border-radius:30px; color:var(--cyan); font-size:13px; }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:28px; }
+    .stat-card,.content-card { background:var(--surface); border:1px solid var(--border); border-radius:13px; padding:23px; }
+    .stat-card p { color:var(--muted); font-size:13px; }
+    .stat-card h2 { font-size:27px; margin-top:10px; color:var(--cyan); }
+    .content-card { margin-bottom:22px; }
+    .content-card h2 { font-size:19px; margin-bottom:15px; }
+    .content-card p { color:var(--muted); font-size:13px; }
+    .membership-info { display:flex; justify-content:space-between; align-items:center; gap:15px; flex-wrap:wrap; }
+    .status { color:#00e5a0; background:rgba(0,229,160,.10); padding:6px 12px; border-radius:20px; font-size:12px; }
+    .quick-links { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+    .quick-links a { display:block; padding:18px; border-radius:10px; background:#152344; border:1px solid var(--border); font-size:14px; }
+    .quick-links a:hover { border-color:var(--cyan); color:var(--cyan); }
+    .notice { padding:15px; background:rgba(0,229,255,.06); border:1px solid rgba(0,229,255,.18); border-radius:9px; color:var(--muted); font-size:13px; }
+    @media(max-width:850px) {
+      .dashboard { grid-template-columns:1fr; }
+      .sidebar { display:flex; overflow-x:auto; gap:5px; padding:12px; border-right:0; border-bottom:1px solid var(--border); }
+      .sidebar h3 { display:none; }
+      .sidebar a { white-space:nowrap; }
+      .dash-main { padding:22px 16px; }
+    }
+    @media(max-width:600px) {
+      .stats { grid-template-columns:1fr; }
+      .quick-links { grid-template-columns:1fr 1fr; }
+      .dash-top h1 { font-size:23px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="logo">AzDar<span>Network</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="login.html">Logout</a>
+  </nav>
+</header>
+
+<div class="dashboard">
+  <aside class="sidebar">
+    <h3>MEMBER MENU</h3>
+    <a href="#overview" class="active">◈ Overview</a>
+    <a href="#membership">◇ Membership</a>
+    <a href="#tasks">▣ Available Tasks</a>
+    <a href="#submissions">▤ My Submissions</a>
+    <a href="#wallet">◉ Wallet</a>
+    <a href="#deposit">＋ Deposit</a>
+    <a href="#withdraw">↗ Withdraw</a>
+    <a href="#history">▥ Transactions</a>
+    <a href="#referral">♧ Referral Team</a>
+    <a href="#profile">⚙ My Profile</a>
+  </aside>
+
+  <main class="dash-main">
+    <div class="dash-top" id="overview">
+      <div>
+        <span class="eyebrow">MEMBER PANEL</span>
+        <h1>Welcome, Member!</h1>
+        <p>Welcome to your AzDar Digital Network dashboard.</p>
+      </div>
+      <div class="profile-pill">Member Account</div>
+    </div>
+
+    <section class="stats">
+      <div class="stat-card">
+        <p>Wallet Balance</p>
+        <h2>Rs. 0</h2>
+      </div>
+      <div class="stat-card">
+        <p>Membership</p>
+        <h2>Not Active</h2>
+      </div>
+      <div class="stat-card">
+        <p>Completed Tasks</p>
+        <h2>0</h2>
+      </div>
+    </section>
+
+    <section class="content-card" id="membership">
+      <div class="membership-info">
+        <div>
+          <h2>My Membership</h2>
+          <p>Your membership status and validity will appear here.</p>
+        </div>
+        <span class="status">Awaiting Activation</span>
+      </div>
+    </section>
+
+    <section class="content-card" id="tasks">
+      <h2>Available Tasks</h2>
+      <p>Verified tasks assigned to your account will appear here.</p>
+      <div class="notice" style="margin-top:15px">
+        No tasks are currently loaded. Complete tasks only through the official platform and follow their instructions.
+      </div>
+    </section>
+
+    <section class="content-card" id="submissions">
+      <h2>My Submissions</h2>
+      <p>Your submitted task proofs and their approval status will appear here.</p>
+    </section>
+
+    <section class="content-card" id="wallet">
+      <h2>My Wallet</h2>
+      <p>Your verified available balance and wallet activity will appear here.</p>
+    </section>
+
+    <section class="content-card" id="deposit">
+      <h2>Deposit Request</h2>
+      <p>Choose an approved payment method and submit your transaction reference and proof for admin verification.</p>
+      <div class="quick-links" style="margin-top:18px">
+        <a href="#deposit">Bank Transfer</a>
+        <a href="#deposit">JazzCash</a>
+        <a href="#deposit">Easypaisa</a>
+      </div>
+    </section>
+
+    <section class="content-card" id="withdraw">
+      <h2>Withdrawal Request</h2>
+      <p>Eligible members can request withdrawal from their verified available balance. Requests are subject to review and approval.</p>
+    </section>
+
+    <section class="content-card" id="history">
+      <h2>Transaction History</h2>
+      <p>Your approved deposits, verified rewards and withdrawal records will appear here.</p>
+    </section>
+
+    <section class="content-card" id="referral">
+      <h2>Referral Team</h2>
+      <p>Your referral code and eligible referral activity will appear here. Any referral reward will follow the published program terms.</p>
+    </section>
+
+    <section class="content-card" id="profile">
+      <h2>My Profile</h2>
+      <p>Your registered name, email and mobile number will appear here after login.</p>
+    </section>
+
+    <div class="notice">
+      Dashboard preview: figures and sections are placeholders until secure backend integration is complete. Membership does not guarantee income.
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
