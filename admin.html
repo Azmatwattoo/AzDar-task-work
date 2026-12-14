@@ -78,7 +78,10 @@
     </div>
 
     <section class="admin-stats">
-      <div class="admin-stat"><p>Total Members</p><h2>0</h2></div>
+      <div class="admin-stat">
+  <p>Total Members</p>
+  <h2 id="totalMembersCount">Loading...</h2>
+</div>
       <div class="admin-stat"><p>Pending Deposits</p><h2>0</h2></div>
       <div class="admin-stat"><p>Pending Withdrawals</p><h2>0</h2></div>
       <div class="admin-stat"><p>Approved Deposits</p><h2>Rs. 0</h2></div>
@@ -180,6 +183,19 @@ async function protectAdminPage() {
 
   document.querySelector(".profile-pill").textContent =
     "Admin: " + profile.full_name;
+
+  const { count, error: countError } = await supabaseClient
+  .from("profiles")
+  .select("id", { count: "exact", head: true });
+
+const countElement = document.getElementById("totalMembersCount");
+
+if (countError) {
+  console.error("Member count error:", countError);
+  countElement.textContent = "Error";
+} else {
+  countElement.textContent = count ?? 0;
+}
 }
 
 protectAdminPage();
