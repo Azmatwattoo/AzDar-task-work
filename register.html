@@ -96,13 +96,54 @@
   </section>
 </main>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/app.js"></script>
+
 <script>
-document.getElementById("registerForm").addEventListener("submit", function(event) {
+document.getElementById("registerForm").addEventListener("submit", async function(event) {
   event.preventDefault();
-  document.getElementById("message").textContent =
-    "Registration system abhi configure nahi hua. Supabase connection next steps mein hoga.";
+
+  const message = document.getElementById("message");
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const password = document.getElementById("password").value;
+  const plan = document.getElementById("plan").value;
+  const referral = document.getElementById("referral").value.trim();
+
+  if (!plan) {
+    message.textContent = "Please select a membership plan.";
+    return;
+  }
+
+  message.textContent = "Creating your account...";
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email,
+    password: password,
+    options: {
+      data: {
+        full_name: name,
+        phone: phone,
+        selected_plan: plan,
+        referral_code: referral
+      }
+    }
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  if (data.session) {
+    message.textContent = "Account created successfully! Please login.";
+  } else {
+    message.textContent = "Registration successful! Please check your email for verification.";
+  }
 });
 </script>
-
 </body>
 </html>
+
