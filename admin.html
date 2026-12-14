@@ -57,7 +57,7 @@
     <a href="#overview" class="active">◈ Overview</a>
     <a href="#members">♙ Members</a>
     <a href="#plans">◇ Membership Plans</a>
-    <a href="#tasks">▣ Manage Tasks</a>
+    <a href="#quizManager">▣ Daily Quiz Manager</a>
     <a href="#submissions">▤ Task Submissions</a>
     <a href="#deposits">＋ Deposit Requests</a>
     <a href="#withdrawals">↗ Withdrawals</a>
@@ -137,10 +137,68 @@
       </div>
     </section>
 
-    <section class="admin-panel" id="tasks">
-      <h2>Task Management</h2>
-      <p>Create, update, pause and manage genuine available social media tasks. Task rewards and requirements must be clearly defined.</p>
-    </section>
+    <a href="#quizManager">▣ Daily Quiz Manager</a>
+
+   
+<section class="admin-panel" id="quizManager">
+  <h2>Daily Quiz Manager</h2>
+  <p>Create one quiz for members each day.</p>
+
+  <form id="dailyQuizForm">
+
+    <label>Quiz Title</label>
+    <input id="quizTitle" type="text"
+      placeholder="Daily General Knowledge Quiz" required>
+
+    <label>Quiz Date</label>
+    <input id="quizDate" type="date" required>
+
+    <label>Question</label>
+    <textarea id="quizQuestion"
+      placeholder="Enter your question here..." required></textarea>
+
+    <label>Option A</label>
+    <input id="optionA" type="text" required>
+
+    <label>Option B</label>
+    <input id="optionB" type="text" required>
+
+    <label>Option C</label>
+    <input id="optionC" type="text" required>
+
+    <label>Option D</label>
+    <input id="optionD" type="text" required>
+
+    <label>Correct Answer</label>
+    <select id="correctOption" required>
+      <option value="">Select Correct Answer</option>
+      <option value="A">Option A</option>
+      <option value="B">Option B</option>
+      <option value="C">Option C</option>
+      <option value="D">Option D</option>
+    </select>
+
+    <h3>Plan Rewards</h3>
+
+    <label>Starter Reward (Rs.)</label>
+    <input id="rewardStarter" type="number"
+      value="300" min="0" required>
+
+    <label>Standard Reward (Rs.)</label>
+    <input id="rewardStandard" type="number"
+      value="900" min="0" required>
+
+    <label>Premium Reward (Rs.)</label>
+    <input id="rewardPremium" type="number"
+      value="2100" min="0" required>
+
+    <button type="submit" class="primary-btn"
+      id="saveQuizBtn">Publish Daily Quiz</button>
+
+    <p id="quizMessage"></p>
+  </form>
+</section>
+ 
 
     <section class="admin-panel" id="submissions">
       <h2>Task Submissions</h2>
