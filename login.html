@@ -106,46 +106,37 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
 });
 </script>
 
-  
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/app.js"></script>
 
 <script>
-async function loadMemberDashboard() {
-  const { data: { user }, error: authError } =
-    await supabaseClient.auth.getUser();
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
 
-  if (authError || !user) {
-    window.location.href = "login.html";
-    return;
+  const message = document.getElementById("message");
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  message.textContent = "Logging in...";
+
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      message.textContent = error.message;
+      return;
+    }
+
+    window.location.href = "dashboard.html";
+  } catch (err) {
+    message.textContent = "Login error: " + err.message;
   }
-
-  const { data: profile, error } = await supabaseClient
-    .from("profiles")
-    .select("full_name, phone, role")
-    .eq("id", user.id)
-    .single();
-
-  if (error || !profile) {
-    alert("Profile load nahi ho saki. Support se contact karein.");
-    return;
-  }
-
-  if (profile.role !== "member") {
-    alert("Member account required.");
-    await supabaseClient.auth.signOut();
-    window.location.href = "login.html";
-    return;
-  }
-
-  document.querySelector(".dash-top h1").textContent =
-    "Welcome, " + profile.full_name + "!";
-
-  document.querySelector(".profile-pill").textContent =
-    user.email;
-}
-
-loadMemberDashboard();
+});
 </script>
 </body>
 </html>
+  
