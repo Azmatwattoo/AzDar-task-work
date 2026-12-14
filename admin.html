@@ -249,6 +249,22 @@
 <script src="assets/js/app.js"></script>
 
   <script>
+
+    const pakistanDateParts = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Karachi",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit"
+}).formatToParts(new Date());
+
+const dateObj = Object.fromEntries(
+  pakistanDateParts.map(p => [p.type, p.value])
+);
+
+const todayDate = `${dateObj.year}-${dateObj.month}-${dateObj.day}`;
+
+document.getElementById("quizDate").value = todayDate;
+document.getElementById("quizDate").min = todayDate;
   
 document.getElementById("dailyQuizForm").addEventListener("submit", async function(e) {
   e.preventDefault();
