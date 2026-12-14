@@ -247,6 +247,65 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/app.js"></script>
 
+  
+document.getElementById("dailyQuizForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const btn = document.getElementById("saveQuizBtn");
+  const message = document.getElementById("quizMessage");
+
+  btn.disabled = true;
+  btn.textContent = "Publishing...";
+  message.textContent = "Please wait...";
+
+  try {
+    const quiz = {
+      title: document.getElementById("quizTitle").value.trim(),
+      quiz_date: document.getElementById("quizDate").value,
+      question: document.getElementById("quizQuestion").value.trim(),
+      options: {
+        A: document.getElementById("optionA").value.trim(),
+        B: document.getElementById("optionB").value.trim(),
+        C: document.getElementById("optionC").value.trim(),
+        D: document.getElementById("optionD").value.trim()
+      },
+      correct_option: document.getElementById("correctOption").value,
+      reward_starter: Number(document.getElementById("rewardStarter").value),
+      reward_standard: Number(document.getElementById("rewardStandard").value),
+      reward_premium: Number(document.getElementById("rewardPremium").value),
+      is_active: true
+    };
+
+    if (!quiz.quiz_date || quiz.quiz_date < new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Karachi" })) {
+      throw new Error("Please select today or a future date.");
+    }
+
+    if (Object.values(quiz.options).some(option => !option)) {
+      throw new Error("Please fill all four options.");
+    }
+
+    const { error } = await supabaseClient
+      .from("daily_quizzes")
+      .insert(quiz);
+
+    if (error) throw error;
+
+    message.textContent = "Success! Daily quiz published.";
+    this.reset();
+
+    document.getElementById("rewardStarter").value = 300;
+    document.getElementById("rewardStandard").value = 900;
+    document.getElementById("rewardPremium").value = 2100;
+
+  } catch (error) {
+    console.error("Quiz Publish Error:", error);
+    message.textContent = "Error: " + error.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Publish Daily Quiz";
+  }
+});
+
 <script>
 async function protectAdminPage() {
   const { data: { user }, error } =
