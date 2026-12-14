@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | AzDar Digital Network</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    .auth-wrapper {
+      min-height: calc(100vh - 78px);
+      display: grid;
+      place-items: center;
+      padding: 40px 20px;
+      background: radial-gradient(circle at 50% 30%, rgba(155,109,255,.13), transparent 45%);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 480px;
+      padding: 38px;
+      border: 1px solid rgba(0,229,255,.2);
+      border-radius: 18px;
+      background: #101a35;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+    .auth-card h1 { font-size: 30px; margin-bottom: 8px; }
+    .auth-card > p { color: #a4aec9; margin-bottom: 25px; font-size: 14px; }
+    .auth-card label { display: block; margin: 15px 0 7px; font-size: 13px; }
+    .auth-card input, .auth-card select {
+      width: 100%;
+      padding: 14px;
+      color: white;
+      background: #080d20;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 8px;
+      outline: none;
+      font-size: 14px;
+    }
+    .auth-card select option { background: #080d20; }
+    .auth-card input:focus, .auth-card select:focus { border-color: #00e5ff; }
+    .auth-card button { width: 100%; border: 0; cursor: pointer; margin-top: 23px; }
+    .auth-links { margin-top: 20px; text-align: center; font-size: 13px; color: #a4aec9; }
+    .auth-links a { color: #00e5ff; }
+    .auth-message { margin-top: 15px; font-size: 13px; color: #00e5ff; }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="logo">AzDar<span>Network</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="login.html">Login</a>
+  </nav>
+</header>
+
+<main class="auth-wrapper">
+  <section class="auth-card">
+    <span class="eyebrow">JOIN OUR NETWORK</span>
+    <h1>Create Account</h1>
+    <p>Register to become a member of AzDar Digital Network.</p>
+
+    <form id="registerForm">
+      <label for="name">Full Name</label>
+      <input id="name" type="text" placeholder="Enter your full name" required>
+
+      <label for="email">Email Address</label>
+      <input id="email" type="email" placeholder="Enter your email" required>
+
+      <label for="phone">Mobile Number</label>
+      <input id="phone" type="tel" placeholder="03XXXXXXXXX" required>
+
+      <label for="password">Create Password</label>
+      <input id="password" type="password" minlength="8" placeholder="Minimum 8 characters" required>
+
+      <label for="plan">Select Membership Plan</label>
+      <select id="plan" required>
+        <option value="">Choose a plan</option>
+        <option value="starter">Starter - Rs. 3,000</option>
+        <option value="standard">Standard - Rs. 7,500</option>
+        <option value="premium">Premium - Rs. 15,000</option>
+      </select>
+
+      <label for="referral">Referral Code (Optional)</label>
+      <input id="referral" type="text" placeholder="Enter referral code">
+
+      <button type="submit" class="primary-btn">Create My Account</button>
+      <p id="message" class="auth-message"></p>
+    </form>
+
+    <div class="auth-links">
+      Already have an account? <a href="login.html">Login Here</a>
+      <p style="margin-top:15px"><a href="index.html">← Back to Home</a></p>
+    </div>
+  </section>
+</main>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  document.getElementById("message").textContent =
+    "Registration system abhi configure nahi hua. Supabase connection next steps mein hoga.";
+});
+</script>
+
+</body>
+</html>
