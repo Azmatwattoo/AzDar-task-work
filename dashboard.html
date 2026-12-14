@@ -179,10 +179,13 @@ async function loadMemberDashboard() {
     .single();
 
   if (error || !profile) {
-    document.querySelector(".dash-top h1").textContent =
-      "Profile could not be loaded";
-    return;
-  }
+  console.error("Profile Error:", error);
+
+  document.querySelector(".dash-top h1").textContent =
+    "Profile Error: " + (error?.message || "Profile not found");
+
+  return;
+}
 
   if (profile.role !== "member") {
     await supabaseClient.auth.signOut();
