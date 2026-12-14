@@ -173,6 +173,53 @@
 
 <script>
 
+async function loadWallet(userId) {
+  const balanceTop = document.getElementById("walletBalance");
+  const balanceSection = document.getElementById("walletSectionBalance");
+  const transactions = document.getElementById("walletTransactions");
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("wallet_ledger")
+      .select("amount, entry_type, description, created_at")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    const balance = (data || []).reduce(
+      (total, item) => total + Number(item.amount || 0), 0
+    );
+
+    balanceTop.textContent = "Rs. " + balance.toLocaleString("en-PK");
+    balanceSection.textContent = "Rs. " + balance.toLocaleString("en-PK");
+
+    transactions.innerHTML = "";
+
+    if (!data || data.length === 0) {
+      transactions.textContent = "No transactions yet.";
+      return;
+    }
+
+    data.forEach(item => {
+      const div = document.createElement("div");
+      div.style.padding = "12px";
+      div.style.borderBottom = "1px solid var(--border)";
+      div.textContent =
+        item.description + " | Rs. " +
+        Number(item.amount).toLocaleString("en-PK") +
+        " | " + new Date(item.created_at).toLocaleString();
+
+      transactions.appendChild(div);
+    });
+
+  } catch (error) {
+    console.error("Wallet Error:", error);
+    balanceTop.textContent = "Error";
+    balanceSection.textContent = "Error";
+    transactions.textContent = error.message;
+  }
+}
   
 async function loadMemberDashboard() {
   const { data: { user }, error: authError } =
