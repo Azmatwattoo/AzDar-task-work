@@ -158,5 +158,46 @@
   </main>
 </div>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/app.js"></script>
+
+<script>
+async function loadMemberDashboard() {
+  const { data: { user }, error: authError } =
+    await supabaseClient.auth.getUser();
+
+  if (authError || !user) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  const { data: profile, error } = await supabaseClient
+    .from("profiles")
+    .select("full_name, phone, role")
+    .eq("id", user.id)
+    .single();
+
+  if (error || !profile) {
+    document.querySelector(".dash-top h1").textContent =
+      "Profile could not be loaded";
+    return;
+  }
+
+  if (profile.role !== "member") {
+    await supabaseClient.auth.signOut();
+    window.location.href = "login.html";
+    return;
+  }
+
+  document.querySelector(".dash-top h1").textContent =
+    "Welcome, " + profile.full_name + "!";
+
+  document.querySelector(".profile-pill").textContent = user.email;
+}
+
+loadMemberDashboard();
+</script>
 </body>
 </html>
+
