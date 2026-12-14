@@ -277,9 +277,26 @@ document.getElementById("dailyQuizForm").addEventListener("submit", async functi
       is_active: true
     };
 
-    if (!quiz.quiz_date || quiz.quiz_date < new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Karachi" })) {
-      throw new Error("Please select today or a future date.");
-    }
+  const dateParts = new Intl.DateTimeFormat("en-US", {
+  timeZone: "Asia/Karachi",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit"
+}).formatToParts(new Date());
+
+const dateValues = {};
+dateParts.forEach(part => {
+  dateValues[part.type] = part.value;
+});
+
+const todayPakistan =
+  dateValues.year + "-" +
+  dateValues.month + "-" +
+  dateValues.day;
+
+if (!quiz.quiz_date || quiz.quiz_date < todayPakistan) {
+  throw new Error("Please select today or a future date.");
+} 
 
     if (Object.values(quiz.options).some(option => !option)) {
       throw new Error("Please fill all four options.");
