@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | AzDar Digital Network</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .auth-wrapper {
+      min-height: calc(100vh - 78px);
+      display: grid;
+      place-items: center;
+      padding: 40px 20px;
+      background: radial-gradient(circle at 50% 30%, rgba(0,229,255,.10), transparent 45%);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 38px;
+      border: 1px solid rgba(0,229,255,.2);
+      border-radius: 18px;
+      background: #101a35;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+    .auth-card h1 { font-size: 30px; margin-bottom: 8px; }
+    .auth-card > p { color: #a4aec9; margin-bottom: 28px; font-size: 14px; }
+    .auth-card label { display: block; margin: 16px 0 7px; font-size: 13px; }
+    .auth-card input {
+      width: 100%;
+      padding: 14px;
+      color: white;
+      background: #080d20;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 8px;
+      outline: none;
+      font-size: 14px;
+    }
+    .auth-card input:focus { border-color: #00e5ff; }
+    .auth-card button { width: 100%; border: 0; cursor: pointer; margin-top: 23px; }
+    .auth-links { margin-top: 22px; text-align: center; font-size: 13px; color: #a4aec9; }
+    .auth-links a { color: #00e5ff; }
+    .auth-message { margin-top: 15px; font-size: 13px; color: #00e5ff; }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="logo">AzDar<span>Network</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="register.html" class="nav-btn">Create Account</a>
+  </nav>
+</header>
+
+<main class="auth-wrapper">
+  <section class="auth-card">
+    <span class="eyebrow">MEMBER ACCESS</span>
+    <h1>Welcome Back!</h1>
+    <p>Login to your AzDar Digital Network account.</p>
+
+    <form id="loginForm">
+      <label for="email">Email Address</label>
+      <input id="email" type="email" placeholder="Enter your email" required>
+
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Enter your password" required>
+
+      <button type="submit" class="primary-btn">Login to Account</button>
+      <p id="message" class="auth-message"></p>
+    </form>
+
+    <div class="auth-links">
+      <p><a href="forgot-password.html">Forgot Password?</a></p>
+      <p style="margin-top:12px">Don't have an account? <a href="register.html">Register Now</a></p>
+      <p style="margin-top:15px"><a href="index.html">← Back to Home</a></p>
+    </div>
+  </section>
+</main>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  document.getElementById("message").textContent =
+    "Login system abhi configure nahi hua. Backend connection next steps mein hoga.";
+});
+</script>
+
+</body>
+</html>
