@@ -163,6 +163,8 @@
 <script src="assets/js/app.js"></script>
 
 <script>
+
+  
 async function loadMemberDashboard() {
   const { data: { user }, error: authError } =
     await supabaseClient.auth.getUser();
@@ -179,13 +181,11 @@ async function loadMemberDashboard() {
     .single();
 
   if (error || !profile) {
-  console.error("Profile Error:", error);
-
-  document.querySelector(".dash-top h1").textContent =
-    "Profile Error: " + (error?.message || "Profile not found");
-
-  return;
-}
+    console.error("Profile Error:", error);
+    document.querySelector(".dash-top h1").textContent =
+      "Profile Error: " + (error?.message || "Profile not found");
+    return;
+  }
 
   if (profile.role !== "member") {
     await supabaseClient.auth.signOut();
@@ -197,6 +197,59 @@ async function loadMemberDashboard() {
     "Welcome, " + profile.full_name + "!";
 
   document.querySelector(".profile-pill").textContent = user.email;
+
+  const details = document.getElementById("membershipDetails");
+  const statusElement = document.getElementById("membershipStatus");
+
+  const { data: memberships, error: membershipError } =
+    await supabaseClient
+      .from("memberships")
+      .select("plan_id, status, starts_at, expires_at")
+      .eq("user_id", user.id)
+      .order("starts_at", { ascending: false })
+      .limit(1);
+
+  if (membershipError) {
+    console.error("Membership Error:", membershipError);
+    details.textContent = "Unable to load membership.";
+    statusElement.textContent = "Error";
+    return;
+  }
+
+  const membership = memberships?.[0];
+
+  if (!membership) {
+    details.textContent = "No membership found.";
+    statusElement.textContent = "Not Active";
+    return;
+  }
+
+  const { data: plan, error: planError } = await supabaseClient
+    .from("plans")
+    .select("name, price")
+    .eq("id", membership.plan_id)
+    .single();
+
+  if (planError) {
+    console.error("Plan Error:", planError);
+  }
+
+  const isActive =
+    membership.status === "active" &&
+    new Date(membership.expires_at) > new Date();
+
+  statusElement.textContent = isActive ? "Active" : "Expired";
+
+  details.textContent =
+    "Plan: " + (plan?.name || "N/A") +
+    " | Price: Rs. " + (plan?.price ?? "N/A") +
+    " | Started: " + new Date(membership.starts_at).toLocaleDateString() +
+    " | Expires: " + new Date(membership.expires_at).toLocaleDateString();
+
+  const membershipStat = document.querySelectorAll(".stat-card h2")[1];
+  if (membershipStat) {
+    membershipStat.textContent = isActive ? "Active" : "Not Active";
+  }
 }
 
 loadMemberDashboard();
