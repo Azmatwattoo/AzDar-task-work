@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | AzDar Digital Network</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .admin-layout{display:grid;grid-template-columns:235px 1fr;min-height:calc(100vh - 78px)}
+    .admin-sidebar{background:#0d1630;padding:25px 16px;border-right:1px solid var(--border)}
+    .admin-sidebar h3{font-size:11px;color:var(--muted);letter-spacing:1.5px;margin:10px 12px 20px}
+    .admin-sidebar a{display:block;padding:12px;border-radius:8px;color:var(--muted);font-size:13px;margin:5px 0}
+    .admin-sidebar a:hover,.admin-sidebar a.active{background:rgba(0,229,255,.09);color:var(--cyan)}
+    .admin-main{padding:32px;min-width:0}
+    .admin-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:28px}
+    .admin-heading h1{font-size:27px}
+    .admin-heading p{color:var(--muted);font-size:13px}
+    .admin-label{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:2px}
+    .admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:25px}
+    .admin-stat,.admin-panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px}
+    .admin-stat p{font-size:12px;color:var(--muted)}
+    .admin-stat h2{font-size:27px;color:var(--cyan);margin-top:8px}
+    .admin-panel{margin-bottom:22px}
+    .admin-panel h2{font-size:18px;margin-bottom:14px}
+    .admin-panel p{font-size:13px;color:var(--muted)}
+    .admin-table{width:100%;border-collapse:collapse;font-size:13px}
+    .admin-table th,.admin-table td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--border)}
+    .admin-table th{color:var(--cyan);font-weight:600}
+    .admin-table td{color:#d5dced}
+    .table-wrap{overflow-x:auto}
+    .admin-tag{display:inline-block;padding:5px 9px;border-radius:20px;background:rgba(255,190,70,.1);color:#ffc66d;font-size:11px}
+    .admin-notice{padding:15px;background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.18);border-radius:9px;color:var(--muted);font-size:13px}
+    @media(max-width:850px){
+      .admin-layout{grid-template-columns:1fr}
+      .admin-sidebar{display:flex;overflow-x:auto;gap:5px;padding:12px}
+      .admin-sidebar h3{display:none}
+      .admin-sidebar a{white-space:nowrap}
+      .admin-main{padding:20px 15px}
+    }
+    @media(max-width:600px){.admin-stats{grid-template-columns:1fr}.admin-heading h1{font-size:23px}}
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="logo">AzDar<span>Network</span></a>
+  <nav>
+    <a href="index.html">Website</a>
+    <a href="login.html">Logout</a>
+  </nav>
+</header>
+
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <h3>ADMIN CONTROL</h3>
+    <a href="#overview" class="active">◈ Overview</a>
+    <a href="#members">♙ Members</a>
+    <a href="#plans">◇ Membership Plans</a>
+    <a href="#tasks">▣ Manage Tasks</a>
+    <a href="#submissions">▤ Task Submissions</a>
+    <a href="#deposits">＋ Deposit Requests</a>
+    <a href="#withdrawals">↗ Withdrawals</a>
+    <a href="#ledger">▥ Wallet Ledger</a>
+    <a href="#referrals">♧ Referrals</a>
+    <a href="#reports">▤ Financial Reports</a>
+    <a href="#settings">⚙ Settings</a>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-heading" id="overview">
+      <div>
+        <span class="admin-label">ADMINISTRATION</span>
+        <h1>Admin Dashboard</h1>
+        <p>AzDar Digital Network management panel.</p>
+      </div>
+      <span class="profile-pill">Admin Preview</span>
+    </div>
+
+    <section class="admin-stats">
+      <div class="admin-stat"><p>Total Members</p><h2>0</h2></div>
+      <div class="admin-stat"><p>Pending Deposits</p><h2>0</h2></div>
+      <div class="admin-stat"><p>Pending Withdrawals</p><h2>0</h2></div>
+      <div class="admin-stat"><p>Approved Deposits</p><h2>Rs. 0</h2></div>
+      <div class="admin-stat"><p>Paid Withdrawals</p><h2>Rs. 0</h2></div>
+      <div class="admin-stat"><p>Pending Submissions</p><h2>0</h2></div>
+    </section>
+
+    <section class="admin-panel" id="members">
+      <h2>Member Management</h2>
+      <p>View member profiles, membership status and account activity. Account actions will require authorized admin permissions.</p>
+    </section>
+
+    <section class="admin-panel" id="plans">
+      <h2>Membership Plans</h2>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <tr><th>Plan</th><th>Price</th><th>Validity</th></tr>
+          <tr><td>Starter</td><td>Rs. 3,000</td><td>60 Days</td></tr>
+          <tr><td>Standard</td><td>Rs. 7,500</td><td>60 Days</td></tr>
+          <tr><td>Premium</td><td>Rs. 15,000</td><td>60 Days</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="admin-panel" id="tasks">
+      <h2>Task Management</h2>
+      <p>Create, update, pause and manage genuine available social media tasks. Task rewards and requirements must be clearly defined.</p>
+    </section>
+
+    <section class="admin-panel" id="submissions">
+      <h2>Task Submissions</h2>
+      <p>Review member evidence and approve or reject submissions after verification.</p>
+      <span class="admin-tag">No pending submissions loaded</span>
+    </section>
+
+    <section class="admin-panel" id="deposits">
+      <h2>Deposit Requests</h2>
+      <p>Review payment references and uploaded proof. Confirm payment independently before approving and activating membership.</p>
+      <span class="admin-tag">No pending deposits loaded</span>
+    </section>
+
+    <section class="admin-panel" id="withdrawals">
+      <h2>Withdrawal Requests</h2>
+      <p>Review eligible withdrawal requests, verify available balance and record approved payments.</p>
+      <span class="admin-tag">No pending withdrawals loaded</span>
+    </section>
+
+    <section class="admin-panel" id="ledger">
+      <h2>Wallet Ledger</h2>
+      <p>View auditable records of verified rewards, deposits, withdrawals and adjustments.</p>
+    </section>
+
+    <section class="admin-panel" id="referrals">
+      <h2>Referral Management</h2>
+      <p>Review referral activity and rewards under the published referral program rules.</p>
+    </section>
+
+    <section class="admin-panel" id="reports">
+      <h2>Financial Reports</h2>
+      <p>Verified deposit totals, paid withdrawals, outstanding requests and wallet liabilities will appear here.</p>
+    </section>
+
+    <section class="admin-panel" id="settings">
+      <h2>Site Settings</h2>
+      <p>Platform configuration, maintenance mode and payment instructions will be managed here.</p>
+    </section>
+
+    <div class="admin-notice">
+      Security notice: This is currently a visual preview only. Admin access, financial actions and member data must be protected by Supabase authentication, role checks and database security policies. Never expose a service-role key in website code.
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
