@@ -229,6 +229,7 @@ async function loadMemberDashboard() {
     window.location.href = "login.html";
     return;
   }
+  await loadWallet(user.id);
 
   const { data: profile, error } = await supabaseClient
     .from("profiles")
