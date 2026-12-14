@@ -260,6 +260,129 @@ async function loadMemberDashboard() {
   }
 }
 
+  
+async function loadDailyQuiz() {
+  const statusBox = document.getElementById("quizStatus");
+  const form = document.getElementById("memberQuizForm");
+  const optionsBox = document.getElementById("memberQuizOptions");
+
+  try {
+    const { data: { user } } = await supabaseClient.auth.getUser();
+    if (!user) return;
+
+    const { data: quiz, error } =
+      await supabaseClient.rpc("get_today_quiz");
+
+    if (error) throw error;
+
+    if (!quiz || !quiz.available) {
+      statusBox.textContent =
+        quiz?.message || "No quiz is available today.";
+      return;
+    }
+
+    const { data: attempt, error: attemptError } =
+      await supabaseClient
+        .from("quiz_attempts")
+        .select("is_correct, reward_amount")
+        .eq("quiz_id", quiz.id)
+        .eq("user_id", user.id)
+        .maybeSingle();
+
+    if (attemptError) throw attemptError;
+
+    if (attempt) {
+      statusBox.textContent = attempt.is_correct
+        ? "Quiz already completed! Reward: Rs. " + attempt.reward_amount
+        : "You have already attempted today's quiz. Try tomorrow!";
+      return;
+    }
+
+    document.getElementById("memberQuizTitle").textContent = quiz.title;
+    document.getElementById("memberQuizQuestion").textContent = quiz.question;
+
+    optionsBox.replaceChildren();
+
+    Object.entries(quiz.options || {}).forEach(([key, value]) => {
+      const label = document.createElement("label");
+      label.style.display = "flex";
+      label.style.alignItems = "center";
+      label.style.gap = "10px";
+      label.style.padding = "12px";
+      label.style.marginBottom = "9px";
+      label.style.border = "1px solid var(--border)";
+      label.style.borderRadius = "9px";
+      label.style.cursor = "pointer";
+
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "quizAnswer";
+      radio.value = key;
+      radio.required = true;
+
+      const text = document.createElement("span");
+      text.textContent = key + ". " + value;
+
+      label.append(radio, text);
+      optionsBox.appendChild(label);
+    });
+
+    statusBox.textContent = "Today's quiz is ready. Select your answer.";
+    form.style.display = "block";
+    form.dataset.quizId = quiz.id;
+
+  } catch (error) {
+    console.error("Quiz Load Error:", error);
+    statusBox.textContent = "Unable to load quiz: " + error.message;
+  }
+}
+
+document.getElementById("memberQuizForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const selected = document.querySelector('input[name="quizAnswer"]:checked');
+  const statusBox = document.getElementById("quizStatus");
+  const button = document.getElementById("submitQuizBtn");
+
+  if (!selected) {
+    statusBox.textContent = "Please select an answer.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Checking...";
+
+  try {
+    const { data, error } = await supabaseClient.rpc("submit_daily_quiz", {
+      p_quiz_id: this.dataset.quizId,
+      p_selected_option: selected.value
+    });
+
+    if (error) throw error;
+
+    this.style.display = "none";
+
+    if (data && data.success && data.correct) {
+      statusBox.textContent =
+        "Correct! Rs. " + data.reward + " credited to your wallet.";
+    } else if (data && data.success) {
+      statusBox.textContent =
+        "Incorrect answer. Try again tomorrow!";
+    } else {
+      statusBox.textContent =
+        data?.message || "Quiz already attempted.";
+    }
+
+  } catch (error) {
+    console.error("Quiz Submit Error:", error);
+    statusBox.textContent = "Submission failed: " + error.message;
+    button.disabled = false;
+    button.textContent = "Submit Answer";
+  }
+});
+
+loadDailyQuiz();
+
 loadMemberDashboard();
   document.getElementById("logoutBtn").addEventListener("click", async function(event) {
   event.preventDefault();
