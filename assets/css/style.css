@@ -391,3 +391,60 @@ footer p {
     text-align: center;
   }
   }
+
+/* Daily Quiz Manager Form */
+#dailyQuizForm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+#dailyQuizForm label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+#dailyQuizForm input,
+#dailyQuizForm textarea,
+#dailyQuizForm select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: 4px 0;
+  border: 1px solid #34466d;
+  border-radius: 8px;
+  background: #0b1530;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+#dailyQuizForm textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+#dailyQuizForm h3 {
+  margin: 18px 0 5px;
+  color: #35d9ff;
+}
+
+#dailyQuizForm button {
+  align-self: flex-start;
+  margin-top: 12px;
+  min-width: 170px;
+}
+
+#quizMessage {
+  color: #35d9ff;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  #dailyQuizForm button {
+    width: 100%;
+  }
+}
