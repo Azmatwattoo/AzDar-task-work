@@ -307,7 +307,6 @@ document.getElementById("dailyQuizForm").addEventListener("submit", async functi
   }
 });
 
-<script>
 async function protectAdminPage() {
   const { data: { user }, error } =
     await supabaseClient.auth.getUser();
