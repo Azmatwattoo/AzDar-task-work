@@ -90,9 +90,32 @@
     </section>
 
     <section class="admin-panel" id="members">
-      <h2>Member Management</h2>
-      <p>View member profiles, membership status and account activity. Account actions will require authorized admin permissions.</p>
-    </section>
+  <h2>Add New Member</h2>
+  <p>Create a member account using Gmail and password.</p>
+
+  <form id="addMemberForm">
+    <label>Full Name</label>
+    <input id="newMemberName" type="text"
+      placeholder="Member full name" required>
+
+    <label>Gmail Address</label>
+    <input id="newMemberEmail" type="email"
+      placeholder="member@gmail.com" required>
+
+    <label>Password</label>
+    <input id="newMemberPassword" type="password"
+      minlength="8" placeholder="Minimum 8 characters" required>
+
+    <label>Phone Number</label>
+    <input id="newMemberPhone" type="tel"
+      placeholder="03XXXXXXXXX">
+
+    <button type="submit" class="primary-btn"
+      id="createMemberBtn">Create Member Account</button>
+
+    <p id="memberCreateMessage"></p>
+  </form>
+</section>
 
     <section class="admin-panel" id="plans">
       <h2>Membership Plans</h2>
@@ -197,6 +220,57 @@ if (countError) {
   countElement.textContent = count ?? 0;
 }
 }
+
+  
+document.getElementById("addMemberForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const btn = document.getElementById("createMemberBtn");
+  const message = document.getElementById("memberCreateMessage");
+
+  btn.disabled = true;
+  btn.textContent = "Creating Account...";
+  message.textContent = "Please wait...";
+
+  try {
+    const { data, error } = await supabaseClient.functions.invoke(
+      "admin-create-member",
+      {
+        body: {
+          full_name: document.getElementById("newMemberName").value.trim(),
+          email: document.getElementById("newMemberEmail").value.trim(),
+          password: document.getElementById("newMemberPassword").value,
+          phone: document.getElementById("newMemberPhone").value.trim()
+        }
+      }
+    );
+
+    if (error) throw error;
+    if (!data || !data.success) {
+      throw new Error(data?.error || "Member creation failed");
+    }
+
+    message.textContent =
+      "Success! Member created: " + data.member.email;
+
+    document.getElementById("addMemberForm").reset();
+
+    const { count } = await supabaseClient
+      .from("profiles")
+      .select("id", { count: "exact", head: true });
+
+    document.getElementById("totalMembersCount").textContent =
+      count ?? 0;
+
+  } catch (error) {
+    console.error("Create Member Error:", error);
+    message.textContent =
+      "Error: " + (error.message || "Something went wrong");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Create Member Account";
+  }
+});
 
 protectAdminPage();
 </script>
