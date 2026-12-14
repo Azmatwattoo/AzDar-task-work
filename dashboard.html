@@ -197,6 +197,18 @@ async function loadMemberDashboard() {
 }
 
 loadMemberDashboard();
+  document.getElementById("logoutBtn").addEventListener("click", async function(event) {
+  event.preventDefault();
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert("Logout failed: " + error.message);
+    return;
+  }
+
+  window.location.href = "login.html";
+});
 </script>
 </body>
 </html>
