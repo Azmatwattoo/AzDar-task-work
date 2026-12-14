@@ -152,5 +152,37 @@
   </main>
 </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/app.js"></script>
+
+<script>
+async function protectAdminPage() {
+  const { data: { user }, error } =
+    await supabaseClient.auth.getUser();
+
+  if (error || !user) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  const { data: profile, error: profileError } =
+    await supabaseClient
+      .from("profiles")
+      .select("full_name, role")
+      .eq("id", user.id)
+      .single();
+
+  if (profileError || !profile || profile.role !== "admin") {
+    alert("Access denied. Admin only.");
+    window.location.href = "dashboard.html";
+    return;
+  }
+
+  document.querySelector(".profile-pill").textContent =
+    "Admin: " + profile.full_name;
+}
+
+protectAdminPage();
+</script>
 </body>
 </html>
