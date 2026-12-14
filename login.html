@@ -78,13 +78,32 @@
   </section>
 </main>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/js/app.js"></script>
+
 <script>
-document.getElementById("loginForm").addEventListener("submit", function(event) {
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
   event.preventDefault();
-  document.getElementById("message").textContent =
-    "Login system abhi configure nahi hua. Backend connection next steps mein hoga.";
+
+  const message = document.getElementById("message");
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  message.textContent = "Logging in...";
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  window.location.href = "dashboard.html";
 });
 </script>
-
 </body>
 </html>
