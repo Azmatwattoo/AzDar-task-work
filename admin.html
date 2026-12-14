@@ -153,22 +153,6 @@
     <label>Quiz Date</label>
     <input id="quizDate" type="date" required>
 
-    const pakistanDateParts = new Intl.DateTimeFormat("en-CA", {
-  timeZone: "Asia/Karachi",
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit"
-}).formatToParts(new Date());
-
-const pakistanDate = Object.fromEntries(
-  pakistanDateParts.map(part => [part.type, part.value])
-);
-
-const todayDate =
-  `${pakistanDate.year}-${pakistanDate.month}-${pakistanDate.day}`;
-
-document.getElementById("quizDate").value = todayDate;
-document.getElementById("quizDate").min = todayDate;
     
     <label>Question</label>
     <textarea id="quizQuestion"
