@@ -424,6 +424,78 @@ async function loadMemberDashboard() {
   }
 }
 
+  async function loadReferralDashboard() {
+  const codeElement = document.getElementById("myReferralCode");
+  const linkElement = document.getElementById("myReferralLink");
+  const countElement = document.getElementById("directReferralCount");
+  const earningsElement = document.getElementById("referralEarnings");
+  const membersElement = document.getElementById("directReferralMembers");
+
+  try {
+    const { data, error } = await supabaseClient.rpc(
+      "get_my_referral_dashboard"
+    );
+
+    if (error) throw error;
+
+    codeElement.textContent = data.referral_code || "Not available";
+    linkElement.value =
+      window.location.origin +
+      window.location.pathname.replace(/dashboard\.html$/, "register.html") +
+      "?ref=" + encodeURIComponent(data.referral_code || "");
+
+    countElement.textContent = data.direct_members || 0;
+
+    earningsElement.textContent =
+      "Rs. " + Number(data.total_earnings || 0).toLocaleString("en-PK");
+
+    membersElement.replaceChildren();
+
+    if (!data.members || data.members.length === 0) {
+      membersElement.textContent = "No direct members yet.";
+      return;
+    }
+
+    data.members.forEach(member => {
+      const row = document.createElement("div");
+      row.style.padding = "12px";
+      row.style.borderBottom = "1px solid var(--border)";
+
+      row.textContent =
+        (member.full_name || "Member") +
+        " | Joined: " +
+        new Date(member.joined_at).toLocaleDateString();
+
+      membersElement.appendChild(row);
+    });
+
+  } catch (error) {
+    console.error("Referral Dashboard Error:", error);
+    membersElement.textContent = "Error: " + error.message;
+  }
+}
+
+document.getElementById("copyReferralCode").addEventListener("click", async () => {
+  const code = document.getElementById("myReferralCode").textContent;
+
+  try {
+    await navigator.clipboard.writeText(code);
+    alert("Referral code copied!");
+  } catch {
+    alert("Unable to copy referral code.");
+  }
+});
+
+document.getElementById("copyReferralLink").addEventListener("click", async () => {
+  const link = document.getElementById("myReferralLink").value;
+
+  try {
+    await navigator.clipboard.writeText(link);
+    alert("Referral link copied!");
+  } catch {
+    alert("Unable to copy referral link.");
+  }
+});
   
 async function loadDailyQuiz() {
   const statusBox = document.getElementById("quizStatus");
@@ -712,6 +784,8 @@ initializeWithdrawals();
 loadDailyQuiz();
 
 loadMemberDashboard();
+
+  loadReferralDashboard();
   document.getElementById("logoutBtn").addEventListener("click", async function(event) {
   event.preventDefault();
 
