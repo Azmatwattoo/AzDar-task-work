@@ -110,6 +110,14 @@ document.getElementById("registerForm").addEventListener("submit", async functio
   const phone = document.getElementById("phone").value.trim();
   const password = document.getElementById("password").value;
   const plan = document.getElementById("plan").value;
+  const referralFromLink = new URLSearchParams(
+  window.location.search
+).get("ref");
+
+if (referralFromLink) {
+  document.getElementById("referral").value =
+    referralFromLink.toUpperCase();
+}
   const referral = document.getElementById("referral").value.trim();
 
   if (!plan) {
