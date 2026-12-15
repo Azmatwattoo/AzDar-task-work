@@ -220,10 +220,38 @@
       <p>Your approved deposits, verified rewards and withdrawal records will appear here.</p>
     </section>
 
-    <section class="content-card" id="referral">
-      <h2>Referral Team</h2>
-      <p>Your referral code and eligible referral activity will appear here. Any referral reward will follow the published program terms.</p>
-    </section>
+  <section class="content-card" id="referral">
+  <h2>My Referral Team</h2>
+  <p>Invite members and earn referral rewards when their membership is activated.</p>
+
+  <div class="notice" style="margin:15px 0">
+    <p>My Referral Code</p>
+    <h2 id="myReferralCode">Loading...</h2>
+    <button class="primary-btn" id="copyReferralCode">
+      Copy Referral Code
+    </button>
+
+    <p style="margin-top:15px">My Referral Link</p>
+    <input id="myReferralLink" type="text" readonly>
+    <button class="primary-btn" id="copyReferralLink">
+      Copy Referral Link
+    </button>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <p>Direct Members</p>
+      <h2 id="directReferralCount">0</h2>
+    </div>
+    <div class="stat-card">
+      <p>Total Referral Earnings</p>
+      <h2 id="referralEarnings">Rs. 0</h2>
+    </div>
+  </div>
+
+  <h3>My Direct Team</h3>
+  <div id="directReferralMembers">Loading...</div>
+</section>
 
     <section class="content-card" id="profile">
       <h2>My Profile</h2>
