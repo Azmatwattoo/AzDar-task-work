@@ -256,12 +256,30 @@ async function loadWallet(userId) {
 
     if (error) throw error;
 
-    const balance = (data || []).reduce(
-      (total, item) => total + Number(item.amount || 0), 0
-    );
+ const ledgerBalance = (data || []).reduce(
+  (total, item) => total + Number(item.amount || 0), 0
+);
 
-    balanceTop.textContent = "Rs. " + balance.toLocaleString("en-PK");
-    balanceSection.textContent = "Rs. " + balance.toLocaleString("en-PK");
+const { data: activeWithdrawals, error: withdrawalError } =
+  await supabaseClient
+    .from("withdrawals")
+    .select("amount")
+    .eq("user_id", userId)
+    .in("status", ["pending", "approved"]);
+
+if (withdrawalError) throw withdrawalError;
+
+const reserved = (activeWithdrawals || []).reduce(
+  (total, item) => total + Number(item.amount || 0), 0
+);
+
+const balance = ledgerBalance - reserved;
+
+balanceTop.textContent = "Rs. " + balance.toLocaleString("en-PK");
+balanceSection.textContent = "Rs. " + balance.toLocaleString("en-PK");
+
+document.getElementById("withdrawAvailableBalance").textContent =
+  "Rs. " + balance.toLocaleString("en-PK");
 
     transactions.innerHTML = "";
 
