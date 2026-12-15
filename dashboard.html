@@ -177,10 +177,43 @@
 </section>
 
 
-    <section class="content-card" id="withdraw">
-      <h2>Withdrawal Request</h2>
-      <p>Eligible members can request withdrawal from their verified available balance. Requests are subject to review and approval.</p>
-    </section>
+   
+<section class="content-card" id="withdraw">
+  <h2>Withdrawal Request</h2>
+  <p>Withdraw your available balance through JazzCash or Easypaisa.</p>
+
+  <div class="notice">
+    Available Balance:
+    <strong id="withdrawAvailableBalance">Loading...</strong>
+  </div>
+
+  <form id="withdrawForm">
+    <label>Withdrawal Amount (Rs.)</label>
+    <input id="withdrawAmount" type="number" min="0.01" step="0.01" required>
+
+    <label>Payment Method</label>
+    <select id="withdrawMethod" required>
+      <option value="">Choose Method</option>
+      <option value="JazzCash">JazzCash</option>
+      <option value="Easypaisa">Easypaisa</option>
+    </select>
+
+    <label>Account Title</label>
+    <input id="withdrawAccountTitle" type="text" required>
+
+    <label>Account Number</label>
+    <input id="withdrawAccountNumber" type="text" required>
+
+    <button type="submit" class="primary-btn" id="withdrawSubmitBtn">
+      Submit Withdrawal Request
+    </button>
+    <p id="withdrawMessage"></p>
+  </form>
+
+  <h3>My Withdrawal Requests</h3>
+  <div id="myWithdrawalRequests">Loading...</div>
+</section>
+
 
     <section class="content-card" id="history">
       <h2>Transaction History</h2>
