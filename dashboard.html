@@ -466,6 +466,77 @@ document.getElementById("memberQuizForm").addEventListener("submit", async funct
   }
 });
 
+  
+document.getElementById("depositForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const form = this;
+  const button = form.querySelector('button[type="submit"]');
+  const message = document.getElementById("depositMessage");
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+  message.textContent = "Please wait...";
+
+  try {
+    const { data: { user }, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+      throw new Error("Please login again.");
+    }
+
+    const planId = document.getElementById("depositPlan").value;
+    const method = document.getElementById("depositMethod").value;
+    const amount = Number(document.getElementById("depositAmount").value);
+    const reference = document.getElementById("depositReference").value.trim();
+
+    const planPrices = {
+      "1da5ea16-21b2-46f1-8c8f-acff265ec7ae": 3000,
+      "f4944ce8-d79f-40b9-8730-91bc09a05c7e": 7500,
+      "4eef209f-3910-4267-a5eb-eda3fd420dc7": 15000
+    };
+
+    if (!planPrices[planId] || amount !== planPrices[planId]) {
+      throw new Error("Please enter the correct amount for your selected plan.");
+    }
+
+    if (!["JazzCash", "Easypaisa"].includes(method)) {
+      throw new Error("Please select a valid payment method.");
+    }
+
+    if (!reference) {
+      throw new Error("Please enter your transaction ID.");
+    }
+
+    const { error } = await supabaseClient
+      .from("deposits")
+      .insert({
+        user_id: user.id,
+        plan_id: planId,
+        amount: amount,
+        payment_method: method,
+        transaction_reference: reference,
+        proof_url: null,
+        status: "pending"
+      });
+
+    if (error) throw error;
+
+    message.textContent =
+      "Deposit request submitted! Admin will verify your payment.";
+
+    form.reset();
+
+  } catch (error) {
+    console.error("Deposit Error:", error);
+    message.textContent = "Error: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Submit Deposit Request";
+  }
+});
+
 loadDailyQuiz();
 
 loadMemberDashboard();
