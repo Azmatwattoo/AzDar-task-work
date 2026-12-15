@@ -131,15 +131,51 @@
 <div id="walletTransactions">Loading transactions...</div>
     </section>
 
-    <section class="content-card" id="deposit">
-      <h2>Deposit Request</h2>
-      <p>Choose an approved payment method and submit your transaction reference and proof for admin verification.</p>
-      <div class="quick-links" style="margin-top:18px">
-        <a href="#deposit">Bank Transfer</a>
-        <a href="#deposit">JazzCash</a>
-        <a href="#deposit">Easypaisa</a>
-      </div>
-    </section>
+    
+<section class="content-card" id="deposit">
+  <h2>Deposit Request</h2>
+  <p>Choose your payment method and submit your transaction details.</p>
+
+  <div class="notice" style="margin:15px 0">
+    <h3>JazzCash</h3>
+    Account Title: Azmat Ali<br>
+    Number: 03002867506
+    <hr>
+    <h3>Easypaisa</h3>
+    Account Title: Azmat Ali<br>
+    Number: 03208722726
+  </div>
+
+  <form id="depositForm">
+    <label>Select Plan</label>
+    <select id="depositPlan" required>
+      <option value="">Choose Plan</option>
+      <option value="1da5ea16-21b2-46f1-8c8f-acff265ec7ae">Starter - Rs. 3,000</option>
+      <option value="f4944ce8-d79f-40b9-8730-91bc09a05c7e">Standard - Rs. 7,500</option>
+      <option value="4eef209f-3910-4267-a5eb-eda3fd420dc7">Premium - Rs. 15,000</option>
+    </select>
+
+    <label>Payment Method</label>
+    <select id="depositMethod" required>
+      <option value="">Choose Method</option>
+      <option value="JazzCash">JazzCash</option>
+      <option value="Easypaisa">Easypaisa</option>
+    </select>
+
+    <label>Amount (Rs.)</label>
+    <input id="depositAmount" type="number" min="1" required>
+
+    <label>Transaction ID</label>
+    <input id="depositReference" type="text"
+      placeholder="Enter transaction ID" required>
+
+    <button type="submit" class="primary-btn">
+      Submit Deposit Request
+    </button>
+    <p id="depositMessage"></p>
+  </form>
+</section>
+
 
     <section class="content-card" id="withdraw">
       <h2>Withdrawal Request</h2>
