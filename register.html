@@ -96,23 +96,21 @@
   </section>
 </main>
 
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/app.js"></script>
 
-  <script>
+<script>
+// Automatically fill referral code from invitation link
 const referralFromLink = new URLSearchParams(
   window.location.search
 ).get("ref");
 
 if (referralFromLink) {
   document.getElementById("referral").value =
-    referralFromLink.toUpperCase();
+    referralFromLink.trim().toUpperCase();
 }
 
-document.getElementById("registerForm").addEventListener("submit", async function(event) {
-  event.preventDefault();
-<script>
+// Registration system
 document.getElementById("registerForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
@@ -122,7 +120,7 @@ document.getElementById("registerForm").addEventListener("submit", async functio
   const phone = document.getElementById("phone").value.trim();
   const password = document.getElementById("password").value;
   const plan = document.getElementById("plan").value;
-  const referral = document.getElementById("referral").value.trim();
+  const referral = document.getElementById("referral").value.trim().toUpperCase();
 
   if (!plan) {
     message.textContent = "Please select a membership plan.";
@@ -156,6 +154,6 @@ document.getElementById("registerForm").addEventListener("submit", async functio
   }
 });
 </script>
+
 </body>
 </html>
-
