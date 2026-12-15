@@ -345,6 +345,99 @@ if (!quiz.quiz_date || quiz.quiz_date < todayPakistan) {
   }
 });
 
+    
+async function loadPendingDeposits() {
+  const container = document.getElementById("pendingDeposits");
+
+  container.textContent = "Loading...";
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("deposits")
+      .select("id, user_id, plan_id, amount, payment_method, transaction_reference, created_at")
+      .eq("status", "pending")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    container.replaceChildren();
+
+    if (!data || data.length === 0) {
+      container.textContent = "No pending deposit requests.";
+      return;
+    }
+
+    data.forEach(deposit => {
+      const card = document.createElement("div");
+      card.style.cssText =
+        "padding:18px;margin:12px 0;border:1px solid var(--border);border-radius:10px;";
+
+      const details = document.createElement("p");
+      details.textContent =
+        "Member ID: " + deposit.user_id +
+        " | Plan ID: " + deposit.plan_id +
+        " | Amount: Rs. " + deposit.amount +
+        " | Method: " + deposit.payment_method +
+        " | Transaction ID: " + deposit.transaction_reference +
+        " | Date: " + new Date(deposit.created_at).toLocaleString();
+
+      const approve = document.createElement("button");
+      approve.textContent = "Approve";
+      approve.className = "primary-btn";
+
+      const reject = document.createElement("button");
+      reject.textContent = "Reject";
+      reject.style.cssText =
+        "margin-left:10px;padding:10px 18px;cursor:pointer;";
+
+      approve.addEventListener("click", async () => {
+        if (!confirm("Have you independently verified this payment?")) return;
+
+        approve.disabled = true;
+
+        const { error } = await supabaseClient.rpc("approve_deposit", {
+          p_deposit_id: deposit.id
+        });
+
+        if (error) {
+          alert("Approval failed: " + error.message);
+          approve.disabled = false;
+          return;
+        }
+
+        alert("Deposit approved and membership activated.");
+        await loadPendingDeposits();
+      });
+
+      reject.addEventListener("click", async () => {
+        if (!confirm("Are you sure you want to reject this deposit?")) return;
+
+        reject.disabled = true;
+
+        const { error } = await supabaseClient.rpc("reject_deposit", {
+          p_deposit_id: deposit.id
+        });
+
+        if (error) {
+          alert("Rejection failed: " + error.message);
+          reject.disabled = false;
+          return;
+        }
+
+        alert("Deposit rejected.");
+        await loadPendingDeposits();
+      });
+
+      card.append(details, approve, reject);
+      container.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Deposit Loading Error:", error);
+    container.textContent = "Error: " + error.message;
+  }
+}
+
 async function protectAdminPage() {
   const { data: { user }, error } =
     await supabaseClient.auth.getUser();
@@ -367,6 +460,8 @@ async function protectAdminPage() {
     return;
   }
 
+  await loadPendingDeposits();
+  
   document.querySelector(".profile-pill").textContent =
     "Admin: " + profile.full_name;
 
