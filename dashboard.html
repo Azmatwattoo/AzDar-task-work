@@ -588,6 +588,99 @@ document.getElementById("depositForm").addEventListener("submit", async function
   }
 });
 
+  
+async function loadMyWithdrawals(userId) {
+  const container = document.getElementById("myWithdrawalRequests");
+  container.textContent = "Loading...";
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("withdrawals")
+      .select("amount, payment_method, status, created_at")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false })
+      .limit(20);
+
+    if (error) throw error;
+
+    container.replaceChildren();
+
+    if (!data || data.length === 0) {
+      container.textContent = "No withdrawal requests yet.";
+      return;
+    }
+
+    data.forEach(item => {
+      const row = document.createElement("p");
+      row.style.padding = "12px";
+      row.style.borderBottom = "1px solid var(--border)";
+      row.textContent =
+        "Rs. " + Number(item.amount).toLocaleString("en-PK") +
+        " | " + item.payment_method +
+        " | " + item.status.toUpperCase() +
+        " | " + new Date(item.created_at).toLocaleString();
+
+      container.appendChild(row);
+    });
+  } catch (error) {
+    container.textContent = "Error: " + error.message;
+  }
+}
+
+document.getElementById("withdrawForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const button = document.getElementById("withdrawSubmitBtn");
+  const message = document.getElementById("withdrawMessage");
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+  message.textContent = "Please wait...";
+
+  try {
+    const amount = Number(document.getElementById("withdrawAmount").value);
+    const method = document.getElementById("withdrawMethod").value;
+    const title = document.getElementById("withdrawAccountTitle").value.trim();
+    const number = document.getElementById("withdrawAccountNumber").value.trim();
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      throw new Error("Enter a valid amount.");
+    }
+
+    const { data, error } = await supabaseClient.rpc("request_withdrawal", {
+      p_amount: amount,
+      p_payment_method: method,
+      p_account_title: title,
+      p_account_number: number
+    });
+
+    if (error) throw error;
+
+    message.textContent = data?.message || "Request submitted successfully.";
+    this.reset();
+
+    const { data: { user } } = await supabaseClient.auth.getUser();
+
+    if (user) {
+      await loadWallet(user.id);
+      await loadMyWithdrawals(user.id);
+    }
+
+  } catch (error) {
+    message.textContent = "Error: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Submit Withdrawal Request";
+  }
+});
+
+async function initializeWithdrawals() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if (user) await loadMyWithdrawals(user.id);
+}
+
+initializeWithdrawals();
+
 loadDailyQuiz();
 
 loadMemberDashboard();
