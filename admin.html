@@ -441,6 +441,96 @@ async function loadPendingDeposits() {
   }
 }
 
+    async function loadPendingWithdrawals() {
+  const container = document.getElementById("adminWithdrawalRequests");
+  if (!container) return;
+
+  container.textContent = "Loading withdrawal requests...";
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("withdrawals")
+      .select("id, user_id, amount, payment_method, account_details, status, created_at")
+      .in("status", ["pending", "approved"])
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    container.replaceChildren();
+
+    if (!data || data.length === 0) {
+      container.textContent = "No pending withdrawal requests.";
+      return;
+    }
+
+    data.forEach(item => {
+      const card = document.createElement("div");
+      card.style.padding = "15px";
+      card.style.marginBottom = "12px";
+      card.style.border = "1px solid var(--border)";
+      card.style.borderRadius = "10px";
+
+      const details = document.createElement("p");
+      details.textContent =
+        "Amount: Rs. " + Number(item.amount).toLocaleString("en-PK") +
+        " | Method: " + item.payment_method +
+        " | Status: " + item.status.toUpperCase() +
+        " | Account: " + (item.account_details || "Not provided") +
+        " | User ID: " + item.user_id;
+
+      card.appendChild(details);
+
+      const addActionButton = (label, rpcName, confirmText) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.className = "primary-btn";
+        button.style.marginRight = "8px";
+
+        button.addEventListener("click", async () => {
+          if (confirmText && !confirm(confirmText)) return;
+
+          button.disabled = true;
+          button.textContent = "Processing...";
+
+          try {
+            const { error } = await supabaseClient.rpc(rpcName, {
+              p_withdrawal_id: item.id
+            });
+
+            if (error) throw error;
+
+            alert("Action completed successfully.");
+            await loadPendingWithdrawals();
+          } catch (err) {
+            alert("Error: " + err.message);
+            button.disabled = false;
+            button.textContent = label;
+          }
+        });
+
+        card.appendChild(button);
+      };
+
+      if (item.status === "pending") {
+        addActionButton("Approve", "approve_withdrawal");
+        addActionButton("Reject", "reject_withdrawal", "Are you sure you want to reject this request?");
+      }
+
+      if (item.status === "approved") {
+        addActionButton(
+          "Mark as Paid",
+          "mark_withdrawal_paid",
+          "Confirm that you have actually sent this payment to the member?"
+        );
+      }
+
+      container.appendChild(card);
+    });
+  } catch (error) {
+    container.textContent = "Error: " + error.message;
+  }
+}
 async function protectAdminPage() {
   const { data: { user }, error } =
     await supabaseClient.auth.getUser();
