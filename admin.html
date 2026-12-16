@@ -578,6 +578,7 @@ if (countError) {
 }
 
   
+
 document.getElementById("addMemberForm").addEventListener("submit", async function(e) {
   e.preventDefault();
 
@@ -598,53 +599,29 @@ document.getElementById("addMemberForm").addEventListener("submit", async functi
           password: document.getElementById("newMemberPassword").value,
           phone: document.getElementById("newMemberPhone").value.trim(),
           plan_id: document.getElementById("newMemberPlan").value,
-         referral_code: document.getElementById("newMemberReferral").value.trim().toUpperCase(), 
+          referral_code: document.getElementById("newMemberReferral").value.trim().toUpperCase(),
         }
       }
     );
 
     if (error) throw error;
+
     if (!data || !data.success) {
       throw new Error(data?.error || "Member creation failed");
     }
 
-    message.textContent =
-      "Success! Member created: " + data.member.email;
-
-  //document.getElementById("addMemberForm").reset();
+    message.textContent = "Success! Member created: " + data.member.email;
 
     const { count } = await supabaseClient
       .from("profiles")
       .select("id", { count: "exact", head: true });
 
-    document.getElementById("totalMembersCount").textContent =
-      count ?? 0;
+    document.getElementById("totalMembersCount").textContent = count ?? 0;
 
-    } catch (error) {
+  } catch (error) {
     console.error("Create Member Error:", error);
+    message.textContent = "Error: " + (error.message || "Something went wrong");
 
-    let errorMessage = error.message || "Something went wrong";
-
-    if (error.context) {
-      try {
-        const details = await error.context.clone().json();
-        errorMessage = details.error || errorMessage;
-
-        if (details.details) {
-          errorMessage += " | Details: " + details.details;
-        }
-
-        if (details.foundRole !== undefined) {
-          errorMessage += " | Found Role: " + details.foundRole;
-        }
-      } catch (e) {
-        console.log("Could not read server error details");
-      }
-    }
-
-    message.textContent = "Error: " + errorMessage;
-
-  } finally {
   } finally {
     btn.disabled = false;
     btn.textContent = "Create Member Account";
@@ -652,6 +629,7 @@ document.getElementById("addMemberForm").addEventListener("submit", async functi
 });
 
 protectAdminPage();
+
 </script>
 </body>
 </html>
