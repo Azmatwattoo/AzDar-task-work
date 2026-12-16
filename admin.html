@@ -620,10 +620,31 @@ document.getElementById("addMemberForm").addEventListener("submit", async functi
     document.getElementById("totalMembersCount").textContent =
       count ?? 0;
 
-  } catch (error) {
+    } catch (error) {
     console.error("Create Member Error:", error);
-    message.textContent =
-      "Error: " + (error.message || "Something went wrong");
+
+    let errorMessage = error.message || "Something went wrong";
+
+    if (error.context) {
+      try {
+        const details = await error.context.clone().json();
+        errorMessage = details.error || errorMessage;
+
+        if (details.details) {
+          errorMessage += " | Details: " + details.details;
+        }
+
+        if (details.foundRole !== undefined) {
+          errorMessage += " | Found Role: " + details.foundRole;
+        }
+      } catch (e) {
+        console.log("Could not read server error details");
+      }
+    }
+
+    message.textContent = "Error: " + errorMessage;
+
+  } finally {
   } finally {
     btn.disabled = false;
     btn.textContent = "Create Member Account";
