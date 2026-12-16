@@ -611,7 +611,7 @@ document.getElementById("addMemberForm").addEventListener("submit", async functi
     message.textContent =
       "Success! Member created: " + data.member.email;
 
-    document.getElementById("addMemberForm").reset();
+  //document.getElementById("addMemberForm").reset();
 
     const { count } = await supabaseClient
       .from("profiles")
