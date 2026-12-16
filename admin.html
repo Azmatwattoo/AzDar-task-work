@@ -110,6 +110,10 @@
     <input id="newMemberPhone" type="tel"
       placeholder="03XXXXXXXXX">
 
+    <label>Referral Code (Optional)</label>
+<input id="newMemberReferral" type="text"
+  placeholder="Enter existing member referral code">
+
     <label>Select Membership Plan</label>
 <select id="newMemberPlan" required>
   <option value="">Select Plan</option>
@@ -593,7 +597,8 @@ document.getElementById("addMemberForm").addEventListener("submit", async functi
           email: document.getElementById("newMemberEmail").value.trim(),
           password: document.getElementById("newMemberPassword").value,
           phone: document.getElementById("newMemberPhone").value.trim(),
-          plan_id: document.getElementById("newMemberPlan").value
+          plan_id: document.getElementById("newMemberPlan").value,
+         referral_code: document.getElementById("newMemberReferral").value.trim().toUpperCase(), 
         }
       }
     );
