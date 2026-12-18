@@ -96,12 +96,12 @@
       </div>
 
       <div class="admin-stat">
-        <p>Pending Withdrawals</p>
+        <p>Pending Withdrawals Amount</p>
         <h2 id="pendingWithdrawalsCount">0</h2>
       </div>
 
       <div class="admin-stat">
-        <p>Approved Deposits</p>
+        <p>Active Members Plan Fees</p>
         <h2 id="approvedDepositsAmount">Rs. 0</h2>
       </div>
 
@@ -547,8 +547,10 @@ async function loadPendingWithdrawals() {
 
 
 // ADMIN DASHBOARD STATISTICS
+
 async function loadAdminStats() {
   try {
+    // Pending deposits count
     const { count: pendingDeposits, error: depositError } =
       await supabaseClient
         .from("deposits")
@@ -557,22 +559,70 @@ async function loadAdminStats() {
 
     if (depositError) throw depositError;
 
-    const { data: approvedDeposits, error: approvedError } =
-      await supabaseClient
-        .from("deposits")
-        .select("amount")
-        .eq("status", "approved");
-
-    if (approvedError) throw approvedError;
-
-    const { count: pendingWithdrawals, error: withdrawalError } =
+    // Pending withdrawals total amount
+    const { data: pendingWithdrawalRows, error: withdrawalError } =
       await supabaseClient
         .from("withdrawals")
-        .select("id", { count: "exact", head: true })
+        .select("amount")
         .eq("status", "pending");
 
     if (withdrawalError) throw withdrawalError;
 
+    const pendingWithdrawalTotal =
+      (pendingWithdrawalRows || []).reduce(
+        (sum, item) => sum + Number(item.amount || 0), 0
+      );
+
+    // Active, non-expired memberships
+    const { data: memberships, error: membershipError } =
+      await supabaseClient
+        .from("memberships")
+        .select("user_id, plan_id, starts_at, expires_at")
+        .eq("status", "active")
+        .gt("expires_at", new Date().toISOString())
+        .order("starts_at", { ascending: false });
+
+    if (membershipError) throw membershipError;
+
+    // Count latest active membership once per member
+    const latestMemberships = new Map();
+
+    (memberships || []).forEach(item => {
+      if (!latestMemberships.has(item.user_id)) {
+        latestMemberships.set(item.user_id, item);
+      }
+    });
+
+    const planIds = [
+      ...new Set(
+        [...latestMemberships.values()].map(item => item.plan_id)
+      )
+    ];
+
+    let activePlanFees = 0;
+
+    if (planIds.length > 0) {
+      const { data: plans, error: plansError } =
+        await supabaseClient
+          .from("plans")
+          .select("id, price")
+          .in("id", planIds);
+
+      if (plansError) throw plansError;
+
+      const planPrices = new Map(
+        (plans || []).map(plan => [
+          plan.id,
+          Number(plan.price || 0)
+        ])
+      );
+
+      [...latestMemberships.values()].forEach(item => {
+        activePlanFees += planPrices.get(item.plan_id) || 0;
+      });
+    }
+
+    // Paid withdrawals total
     const { data: paidWithdrawals, error: paidError } =
       await supabaseClient
         .from("withdrawals")
@@ -581,6 +631,11 @@ async function loadAdminStats() {
 
     if (paidError) throw paidError;
 
+    const paidTotal = (paidWithdrawals || []).reduce(
+      (sum, item) => sum + Number(item.amount || 0), 0
+    );
+
+    // Pending submissions count
     const { count: pendingSubmissions, error: submissionError } =
       await supabaseClient
         .from("task_submissions")
@@ -589,20 +644,14 @@ async function loadAdminStats() {
 
     if (submissionError) throw submissionError;
 
-    const approvedTotal = (approvedDeposits || [])
-      .reduce((sum, item) => sum + Number(item.amount || 0), 0);
-
-    const paidTotal = (paidWithdrawals || [])
-      .reduce((sum, item) => sum + Number(item.amount || 0), 0);
-
     document.getElementById("pendingDepositsCount").textContent =
       pendingDeposits ?? 0;
 
     document.getElementById("pendingWithdrawalsCount").textContent =
-      pendingWithdrawals ?? 0;
+      "Rs. " + pendingWithdrawalTotal.toLocaleString("en-PK");
 
     document.getElementById("approvedDepositsAmount").textContent =
-      "Rs. " + approvedTotal.toLocaleString("en-PK");
+      "Rs. " + activePlanFees.toLocaleString("en-PK");
 
     document.getElementById("paidWithdrawalsAmount").textContent =
       "Rs. " + paidTotal.toLocaleString("en-PK");
@@ -615,6 +664,7 @@ async function loadAdminStats() {
     alert("Dashboard stats error: " + error.message);
   }
 }
+
 
 
 // PROTECT ADMIN PAGE
